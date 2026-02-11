@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>บทที่ 2: เอกสารและงานวิจัยที่เกี่ยวข้อง</title>
+  <style>
+    :root{
+      --bg1:#f4fbff;
+      --bg2:#e8f6ff;
+      --card:#ffffffcc;
+      --ink:#12324a;
+      --muted:#3b5a70;
+      --accent:#2f7fbf;
+      --accent2:#8fd1ff;
+      --line:#cfe7f7;
+      --shadow: 0 10px 30px rgba(16, 54, 82, .10);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", "Noto Sans", Arial, sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(900px 500px at 10% 10%, var(--bg2), transparent 60%),
+        radial-gradient(900px 500px at 90% 20%, #eef9ff, transparent 55%),
+        linear-gradient(180deg, var(--bg1), #ffffff 60%, var(--bg1));
+      line-height:1.75;
+    }
+    .wrap{max-width: 1040px; margin: 0 auto; padding: 22px 14px 60px;}
+    header{
+      display:flex; gap:14px; align-items:flex-start; justify-content:space-between;
+      padding: 14px 14px 6px;
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 12px; border:1px solid var(--line);
+      background: #ffffffb8; border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(16,54,82,.07);
+      color: var(--muted);
+      font-weight:700;
+      backdrop-filter: blur(6px);
+    }
+    .badge .dot{
+      width:10px; height:10px; border-radius:50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(47,127,191,.12);
+    }
+    h1{
+      margin: 8px 0 0;
+      font-size: clamp(26px, 3.4vw, 40px);
+      letter-spacing: .2px;
+    }
+    .subtitle{
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    .card{
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .inner{ padding: 18px 18px 10px; }
+    .toc{
+      display:grid;
+      grid-template-columns: repeat( auto-fit, minmax(220px, 1fr) );
+      gap: 10px;
+      padding: 14px 18px 18px;
+      border-top: 1px dashed var(--line);
+      background: linear-gradient(180deg, #ffffffb0, #ffffff70);
+    }
+    .toc a{
+      text-decoration:none;
+      color: var(--ink);
+      border:1px solid var(--line);
+      border-radius: 14px;
+      padding:10px 12px;
+      background:#ffffffb5;
+      display:flex; gap:10px; align-items:flex-start;
+      transition: transform .08s ease, box-shadow .08s ease, border-color .08s ease;
+    }
+    .toc a:hover{ transform: translateY(-1px); box-shadow: 0 10px 20px rgba(16,54,82,.10); border-color:#b7dbf3; }
+    .chip{
+      min-width:34px;
+      height:34px;
+      border-radius: 12px;
+      display:inline-flex;
+      align-items:center; justify-content:center;
+      font-weight:800;
+      color:#0e3553;
+      background: linear-gradient(180deg, #dff2ff, #c8eaff);
+      border: 1px solid #bfe3fb;
+    }
+    h2{
+      margin: 0;
+      font-size: 22px;
+    }
+    h3{
+      margin: 18px 0 10px;
+      font-size: 18px;
+    }
+    p{margin: 10px 0;}
+    .section{
+      padding: 18px;
+      border-top: 1px solid var(--line);
+      background: linear-gradient(180deg, #ffffffc8, #ffffff90);
+    }
+    .section:first-of-type{border-top:0}
+    .sec-head{
+      display:flex; gap:12px; align-items:flex-start;
+      padding-bottom: 8px;
+    }
+    .sec-num{
+      width:44px; height:44px;
+      border-radius: 16px;
+      display:flex; align-items:center; justify-content:center;
+      font-weight:900;
+      color:#08324f;
+      background: linear-gradient(180deg, #d7f0ff, #bfe8ff);
+      border: 1px solid #b7e0fb;
+      flex: 0 0 auto;
+    }
+    .note{
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid #bfe3fb;
+      background: linear-gradient(180deg, #f2fbff, #e7f6ff);
+      color: #1f4f70;
+    }
+    details{
+      margin: 10px 0 0;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background:#ffffffb8;
+      overflow:hidden;
+    }
+    summary{
+      cursor:pointer;
+      list-style:none;
+      padding: 12px 14px;
+      font-weight:800;
+      color:#0f3550;
+      display:flex; gap:10px; align-items:center; justify-content:space-between;
+    }
+    summary::-webkit-details-marker{display:none}
+    .sum-left{display:flex; gap:10px; align-items:center}
+    .plus{
+      width:28px; height:28px; border-radius: 10px;
+      display:flex; align-items:center; justify-content:center;
+      background: #d9f1ff;
+      border: 1px solid #bfe3fb;
+      font-weight:900;
+    }
+    details[open] .plus{ background:#bfe8ff; }
+    .details-body{ padding: 0 14px 12px; color: var(--muted); }
+    ul{ margin: 8px 0 0 22px; }
+    .hr{
+      margin: 22px 0 0;
+      border-top: 2px dashed rgba(47,127,191,.25);
+    }
+    footer{
+      margin-top: 26px;
+      padding: 14px 16px;
+      color: var(--muted);
+      font-size: 13px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #ffffffb8;
+      box-shadow: 0 10px 26px rgba(16,54,82,.08);
+    }
+    .small{font-size: 13px; color: var(--muted);}
+    .tag{
+      display:inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background:#ffffffc0;
+      color:#245574;
+      font-weight:700;
+      font-size: 12px;
+      margin-right: 6px;
+    }
+    @media (max-width: 520px){
+      .sec-head{align-items:flex-start}
+      .sec-num{width:40px; height:40px; border-radius:14px}
+      summary{gap:8px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="badge"><span class="dot"></span> บทที่ 2 • โทนสีฟ้าอ่อนสบายตา</div>
+        <h1>เอกสารและงานวิจัยที่เกี่ยวข้อง</h1>
+        <p class="subtitle">ฉบับเต็มสำหรับอ่านออนไลน์ • เปิด/ปิดรายละเอียดได้ด้วยปุ่มเครื่องหมาย <b>+</b></p>
+      </div>
+    </header>
+
+    <div class="card" id="top">
+      <div class="inner">
+        <p>
+          การวิจัยเรื่อง <b>การพัฒนาผลสัมฤทธิ์ทางการเรียนและทักษะการคิดเชิงสร้างสรรค์</b> ของนักเรียนระดับชั้นมัธยมศึกษาปีที่ 4
+          รายวิชาเคมี เรื่อง <b>ปริมาณสัมพันธ์</b> โดยใช้การจัดการเรียนรู้แบบ <b>Think–Pair–Share</b> ร่วมกับการใช้ <b>เกมเป็นฐาน</b>
+          ผู้วิจัยได้ศึกษาแนวคิด ทฤษฎี และงานวิจัยที่เกี่ยวข้อง เพื่อนำมาใช้เป็นกรอบแนวคิดในการดำเนินการวิจัย
+          โดยแบ่งการนำเสนอออกเป็นหัวข้อ ดังต่อไปนี้
+        </p>
+
+        <details>
+          <summary><span class="sum-left"><span class="plus">+</span>หัวข้อที่นำเสนอในบทที่ 2</span><span class="small">กดเพื่อเปิด/ปิด</span></summary>
+          <div class="details-body">
+            <ul>
+              <li>2.1 แนวคิดเกี่ยวกับผลสัมฤทธิ์ทางการเรียน</li>
+              <li>2.2 แนวคิดเกี่ยวกับทักษะการคิดเชิงสร้างสรรค์</li>
+              <li>2.3 แนวคิดเกี่ยวกับการจัดการเรียนรู้แบบ Think–Pair–Share</li>
+              <li>2.4 แนวคิดเกี่ยวกับการจัดการเรียนรู้โดยใช้เกมเป็นฐาน</li>
+              <li>2.5 งานวิจัยที่เกี่ยวข้อง (ในประเทศ/ต่างประเทศ)</li>
+              <li>2.6 กรอบแนวคิดในการวิจัย</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="toc">
+        <a href="#s21"><span class="chip">2.1</span><div><b>ผลสัมฤทธิ์ทางการเรียน</b><div class="small">นิยาม/แนวคิด/มุมมองเชิงเคมี</div></div></a>
+        <a href="#s22"><span class="chip">2.2</span><div><b>การคิดเชิงสร้างสรรค์</b><div class="small">องค์ประกอบ 4 ด้าน (Torrance)</div></div></a>
+        <a href="#s23"><span class="chip">2.3</span><div><b>Think–Pair–Share</b><div class="small">ขั้นตอน Think–Pair–Share</div></div></a>
+        <a href="#s24"><span class="chip">2.4</span><div><b>Game-Based Learning</b><div class="small">เกมกับ Active/Deep Learning</div></div></a>
+        <a href="#s25"><span class="chip">2.5</span><div><b>งานวิจัยที่เกี่ยวข้อง</b><div class="small">ในประเทศ/ต่างประเทศ</div></div></a>
+        <a href="#s26"><span class="chip">2.6</span><div><b>กรอบแนวคิดในการวิจัย</b><div class="small">ตัวแปรต้น/ตัวแปรตาม</div></div></a>
+      </div>
+    </div>
+
+    <!-- 2.1 -->
+    <section class="section card" id="s21">
+      <div class="sec-head">
+        <div class="sec-num">2.1</div>
+        <div>
+          <h2>แนวคิดเกี่ยวกับผลสัมฤทธิ์ทางการเรียน</h2>
+          <div class="small"><span class="tag">Learning Achievement</span>การวัดผล • ประสิทธิภาพการจัดการเรียนรู้</div>
+        </div>
+      </div>
+
+      <p>
+        ผลสัมฤทธิ์ทางการเรียน (Learning Achievement) หมายถึง ระดับความรู้ ความสามารถ และทักษะที่ผู้เรียนได้รับจากกระบวนการจัดการเรียนรู้
+        ซึ่งสามารถวัดได้จากเครื่องมือที่มีคุณภาพ เช่น แบบทดสอบวัดผลสัมฤทธิ์ทางการเรียน นักการศึกษาหลายท่านเห็นตรงกันว่า
+        ผลสัมฤทธิ์ทางการเรียนเป็นตัวบ่งชี้ความสำเร็จของการจัดการศึกษา และสะท้อนให้เห็นถึงประสิทธิภาพของการจัดกิจกรรมการเรียนรู้
+      </p>
+
+      <details>
+        <summary><span class="sum-left"><span class="plus">+</span>Bloom (1976) และ Anderson &amp; Krathwohl (2001)</span><span class="small">กดเพื่อเปิด/ปิด</span></summary>
+        <div class="details-body">
+          <p>
+            Bloom (1976) ได้อธิบายว่า การเรียนรู้ควรมุ่งพัฒนาให้ผู้เรียนเกิดความรู้ ความเข้าใจ การนำไปใช้ การวิเคราะห์ การสังเคราะห์ และการประเมินค่า
+            ซึ่งล้วนเป็นกระบวนการทางสติปัญญาที่สามารถนำไปใช้ในการวัดผลสัมฤทธิ์ทางการเรียนได้
+            นอกจากนี้ Anderson และ Krathwohl (2001) ได้ปรับปรุงลำดับขั้นการเรียนรู้ โดยเน้นให้ผู้เรียนสามารถสร้างองค์ความรู้ใหม่ได้จากการคิดในระดับสูง
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="sum-left"><span class="plus">+</span>บริบทวิชาเคมี: “ปริมาณสัมพันธ์” กับผลสัมฤทธิ์ทางการเรียน</span><span class="small">กดเพื่อเปิด/ปิด</span></summary>
+        <div class="details-body">
+          <p>
+            ในบริบทของการเรียนการสอนวิชาเคมี ผลสัมฤทธิ์ทางการเรียนไม่ได้หมายถึงเพียงความสามารถในการจดจำสูตรหรือกฎทางเคมีเท่านั้น
+            แต่ยังรวมถึงความเข้าใจแนวคิด การเชื่อมโยงองค์ความรู้ และการประยุกต์ใช้ความรู้ในการแก้ปัญหา โดยเฉพาะเรื่องปริมาณสัมพันธ์
+            ซึ่งเป็นเนื้อหาที่ต้องอาศัยทั้งทักษะการคำนวณและการคิดเชิงเหตุผล หากผู้เรียนมีความเข้าใจที่คลาดเคลื่อน อาจส่งผลต่อการเรียนรู้ในเนื้อหาขั้นสูงต่อไป
+          </p>
+        </div>
+      </details>
+
+      <p>
+        ดังนั้น การจัดการเรียนรู้ที่เปิดโอกาสให้ผู้เรียนได้มีส่วนร่วม ลงมือปฏิบัติ และสร้างความรู้ด้วยตนเอง
+        จึงมีแนวโน้มที่จะช่วยยกระดับผลสัมฤทธิ์ทางการเรียนได้ดีกว่าการสอนแบบบรรยายเพียงอย่างเดียว
+      </p>
+    </section>
+
+    <!-- 2.2 -->
+    <section class="section card" id="s22">
+      <div class="sec-head">
+        <div class="sec-num">2.2</div>
+        <div>
+          <h2>แนวคิดเกี่ยวกับทักษะการคิดเชิงสร้างสรรค์</h2>
+          <div class="small"><span class="tag">Creative Thinking</span>องค์ประกอบ 4 ด้าน • ทักษะศตวรรษที่ 21</div>
+        </div>
+      </div>
+
+      <p>
+        ทักษะการคิดเชิงสร้างสรรค์ (Creative Thinking) เป็นความสามารถในการคิดอย่างหลากหลาย แปลกใหม่
+        และสามารถพัฒนาแนวคิดเพื่อนำไปสู่การแก้ปัญหาได้อย่างเหมาะสม ซึ่งถือเป็นหนึ่งในทักษะสำคัญของผู้เรียนในศตวรรษที่ 21
+      </p>
+
+      <details>
+        <summary><span class="sum-left"><span class="plus">+</span>Torrance (1974): องค์ประกอบสำคัญของความคิดสร้างสรรค์</span><span class="small">กดเพื่อเปิด/ปิด</span></summary>
+        <div class="details-body">
+          <p>
+            Torrance (1974) อธิบายว่า ความคิดสร้างสรรค์ประกอบด้วยองค์ประกอบสำคัญ ได้แก่
+            ความคิดคล่อง ความคิดยืดหยุ่น ความคิดริเริ่ม และความคิดละเอียดลออ ซึ่งช่วยให้บุคคลสามารถสร้างแนวคิดใหม่และพัฒนานวัตกรรมได้อย่างมีประสิทธิภาพ
+          </p>
+          <ul>
+            <li><b>ความคิดคล่อง</b> (Fluency): คิดได้รวดเร็วและหลากหลาย</li>
+            <li><b>ความคิดยืดหยุ่น</b> (Flexibility): ปรับมุมมอง/วิธีคิดได้ตามสถานการณ์</li>
+            <li><b>ความคิดริเริ่ม</b> (Originality): คิดแปลกใหม่ แตกต่างจากทั่วไป</li>
+            <li><b>ความคิดละเอียดลออ</b> (Elaboration): ขยาย/พัฒนาแนวคิดให้สมบูรณ์</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="sum-left"><span class="plus">+</span>แนวทางส่งเสริม: บรรยากาศการเรียนรู้ที่เอื้อต่อการแสดงความคิดเห็น</span><span class="small">กดเพื่อเปิด/ปิด</span></summary>
+        <div class="details-body">
+          <p>
+            การส่งเสริมทักษะการคิดเชิงสร้างสรรค์ควรเกิดขึ้นผ่านกระบวนการเรียนรู้ที่เปิดโอกาสให้ผู้เรียนได้ตั้งคำถาม ทดลองแนวคิด
+            และแลกเปลี่ยนความคิดเห็นกับผู้อื่น เนื่องจากบรรยากาศการเรียนรู้ที่เอื้อต่อการแสดงความคิดเห็นอย่างอิสระ
+            จะช่วยกระตุ้นให้ผู้เรียนกล้าคิดและกล้าแสดงออกมากขึ้น
+          </p>
+        </div>
+      </details>
+
+      <p>
+        สำหรับการเรียนวิชาเคมี การคิดเชิงสร้างสรรค์มีบทบาทสำคัญในการช่วยให้ผู้เรียนสามารถอธิบายปรากฏการณ์ทางวิทยาศาสตร์
+        เชื่อมโยงแนวคิด และเลือกใช้วิธีการแก้ปัญหาได้อย่างเหมาะสม
+      </p>
+    </section>
+
+    <!-- 2.3 -->
+    <section class="section card" id="s23">
+      <div class="sec-head">
+        <div class="sec-num">2.3</div>
+        <div>
+          <h2>แนวคิดเกี่ยวกับการจัดการเรียนรู้แบบ Think–Pair–Share</h2>
+          <div class="small"><span class="tag">Lyman (1981)</span>การเรียนรู้แบบร่วมมือ • การสื่อสาร/แลกเปลี่ยน</div>
+        </div>
+      </div>
+
+      <p>
+        Think–Pair–Share เป็นเทคนิคการเรียนรู้แบบร่วมมือที่พัฒนาโดย Lyman (1981)
+        โดยมุ่งเน้นให้ผู้เรียนมีส่วนร่วมในกระบวนการเรียนรู้ผ่านการคิด การสื่อสาร และการแลกเปลี่ยนความคิดเห็น
+      </p>
+
+      <details open>
+        <summary><span class="sum-left"><span class="plus">+</span>ขั้นตอนของ Think–Pair–Share</span><span class="small">กดเพื่อเปิด/ปิด</span></summary>
+        <div class="details-body">
+          <ul>
+            <li><b>Think</b> เปิดโอกาสให้ผู้เรียนคิดหาคำตอบด้วยตนเอง</li>
+            <li><b>Pair</b> ให้ผู้เรียนจับคู่แลกเปลี่ยนความคิดเห็น</li>
+            <li><b>Share</b> ให้ผู้เรียนนำเสนอแนวคิดต่อชั้นเรียน</li>
+          </ul>
+        </div>
+      </details>
+
+      <p>
+        รูปแบบการเรียนรู้นี้ช่วยลดความวิตกกังวลในการตอบคำถาม ส่งเสริมการมีส่วนร่วม และช่วยพัฒนาทักษะการคิดในระดับสูง
+        นอกจากนี้ยังช่วยให้ผู้เรียนได้เรียนรู้จากมุมมองที่หลากหลาย และสร้างองค์ความรู้ร่วมกัน
+      </p>
+
+      <details>
+        <summary><span class="sum-left"><span class="plus">+</span>ข้อค้นพบจากงานวิจัยที่เกี่ยวข้องกับ Think–Pair–Share</span><span class="small">กดเพื่อเปิด/ปิด</span></summary>
+        <div class="details-body">
+          <p>
+            งานวิจัยหลายชิ้นพบว่า การใช้เทคนิค Think–Pair–Share สามารถช่วยเพิ่มผลสัมฤทธิ์ทางการเรียน
+            ส่งเสริมทักษะการสื่อสาร และพัฒนาความสามารถในการคิดของผู้เรียนได้อย่างมีประสิทธิภาพ
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 2.4 -->
+    <section class="section card" id="s24">
+      <div class="sec-head">
+        <div class="sec-num">2.4</div>
+        <div>
+          <h2>แนวคิดเกี่ยวกับการจัดการเรียนรู้โดยใช้เกมเป็นฐาน</h2>
+          <div class="small"><span class="tag">Prensky (2001)</span><span class="tag">Gee (2003)</span>แรงจูงใจ • Active/Deep Learning</div>
+        </div>
+      </div>
+
+      <p>
+        การจัดการเรียนรู้โดยใช้เกมเป็นฐาน (Game-Based Learning) เป็นแนวทางการจัดการเรียนรู้ที่นำองค์ประกอบของเกมมาใช้ในการออกแบบกิจกรรมการเรียนการสอน
+        เพื่อกระตุ้นแรงจูงใจ ส่งเสริมการมีส่วนร่วม และช่วยให้ผู้เรียนเกิดการเรียนรู้อย่างมีความหมาย
+      </p>
+
+      <details>
+        <summary><span class="sum-left"><span class="plus">+</span>Prensky (2001): เกมกับแรงจูงใจและทักษะการคิด</span><span class="small">กดเพื่อเปิด/ปิด</span></summary>
+        <div class="details-body">
+          <p>
+            Prensky (2001) กล่าวว่า เกมช่วยสร้างสภาพแวดล้อมการเรียนรู้ที่ท้าทายและสนุกสนาน ทำให้ผู้เรียนเกิดความกระตือรือร้นและต้องการมีส่วนร่วม
+            ในกิจกรรมการเรียนรู้มากขึ้น อีกทั้งยังช่วยพัฒนาทักษะการคิด การตัดสินใจ และการแก้ปัญหาได้อย่างเป็นระบบ
+          </p>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="sum-left"><span class="plus">+</span>Gee (2003): เกมที่ดี = ลงมือปฏิบัติและคิดระดับสูง</span><span class="small">กดเพื่อเปิด/ปิด</span></summary>
+        <div class="details-body">
+          <p>
+            Gee (2003) อธิบายว่า เกมที่ออกแบบอย่างเหมาะสมจะช่วยให้ผู้เรียนเรียนรู้ผ่านการลงมือปฏิบัติ (Active Learning)
+            และเกิดกระบวนการคิดในระดับสูง เนื่องจากผู้เรียนต้องวางแผน ทดลอง และปรับกลยุทธ์อยู่ตลอดเวลา
+          </p>
+        </div>
+      </details>
+
+      <p>
+        นอกจากนี้ การใช้เกมเป็นฐานยังช่วยลดความตึงเครียดในชั้นเรียน สร้างบรรยากาศที่เอื้อต่อการเรียนรู้ และเปิดโอกาสให้ผู้เรียนได้เรียนรู้จากความผิดพลาดของตนเอง
+        ซึ่งถือเป็นกระบวนการสำคัญของการเรียนรู้เชิงลึก (Deep Learning)
+      </p>
+
+      <details>
+        <summary><span class="sum-left"><span class="plus">+</span>เกมกับ “ปริมาณสัมพันธ์”: ทำให้แนวคิดนามธรรมเข้าใจง่ายขึ้น</span><span class="small">กดเพื่อเปิด/ปิด</span></summary>
+        <div class="details-body">
+          <p>
+            สำหรับการจัดการเรียนการสอนวิชาเคมี เรื่อง ปริมาณสัมพันธ์ ซึ่งเป็นเนื้อหาที่มีความซับซ้อนและต้องใช้ทักษะการคำนวณ
+            การนำเกมมาใช้สามารถช่วยให้ผู้เรียนเข้าใจแนวคิดเชิงนามธรรมได้ง่ายขึ้น อีกทั้งยังช่วยส่งเสริมการทำงานร่วมกัน
+            และกระตุ้นให้ผู้เรียนเกิดความสนใจต่อบทเรียนมากยิ่งขึ้น
+          </p>
+        </div>
+      </details>
+
+      <p>
+        ดังนั้น การผสมผสานระหว่างเทคนิค Think–Pair–Share และการจัดการเรียนรู้โดยใช้เกมเป็นฐาน
+        จึงเป็นแนวทางที่มีศักยภาพในการยกระดับผลสัมฤทธิ์ทางการเรียน และพัฒนาทักษะการคิดเชิงสร้างสรรค์ของผู้เรียนได้อย่างมีประสิทธิภาพ
+      </p>
+    </section>
+
+    <!-- 2.5 -->
+    <section class="section card" id="s25">
+      <div class="sec-head">
+        <div class="sec-num">2.5</div>
+        <div>
+          <h2>งานวิจัยที่เกี่ยวข้อง</h2>
+          <div class="small"><span class="tag">ในประเทศ</span><span class="tag">ต่างประเทศ</span>สนับสนุน Active/Cooperative/Game-Based</div>
+        </div>
+      </div>
+
+      <p>
+        ผู้วิจัยได้ศึกษางานวิจัยทั้งในประเทศและต่างประเทศที่เกี่ยวข้องกับการจัดการเรียนรู้แบบร่วมมือ การใช้เกมเป็นฐาน
+        และการพัฒนาทักษะการคิดเชิงสร้างสรรค์ เพื่อใช้เป็นแนวทางในการออกแบบการวิจัย ดังนี้
+      </p>
+
+      <details open>
+        <summary><span class="sum-left"><span class="plus">+</span>2.5.1 งานวิจัยในประเทศ</span><span class="small">กดเพื่อเปิด/ปิด</span></summary>
+        <div class="details-body">
+          <p>
+            งานวิจัยจำนวนมากพบว่า การจัดการเรียนรู้ที่เน้นผู้เรียนเป็นสำคัญสามารถช่วยพัฒนาผลสัมฤทธิ์ทางการเรียนได้อย่างมีนัยสำคัญทางสถิติ
+            ตัวอย่างเช่น การศึกษาของนักวิชาการไทยหลายท่านพบว่า การใช้เทคนิค Think–Pair–Share ช่วยให้ผู้เรียนมีความเข้าใจเนื้อหาเพิ่มขึ้น
+            มีส่วนร่วมในชั้นเรียนมากขึ้น และกล้าแสดงความคิดเห็น
+          </p>
+          <p>
+            นอกจากนี้ ยังมีงานวิจัยที่ศึกษาการใช้เกมเป็นฐานในการจัดการเรียนรู้วิทยาศาสตร์ ซึ่งพบว่าสามารถช่วยเพิ่มแรงจูงใจในการเรียน
+            ลดความเบื่อหน่าย และส่งผลให้คะแนนหลังเรียนสูงกว่าก่อนเรียนอย่างมีนัยสำคัญทางสถิติที่ระดับ .05
+          </p>
+          <p>
+            ผลการศึกษาดังกล่าวสะท้อนให้เห็นว่า การออกแบบกิจกรรมการเรียนรู้ที่ส่งเสริมการมีส่วนร่วมและสร้างบรรยากาศที่สนุกสนาน
+            สามารถช่วยพัฒนาศักยภาพของผู้เรียนได้อย่างมีประสิทธิภาพ
+          </p>
+        </div>
+      </details>
+
+      <details open>
+        <summary><span class="sum-left"><span class="plus">+</span>2.5.2 งานวิจัยต่างประเทศ</span><span class="small">กดเพื่อเปิด/ปิด</span></summary>
+        <div class="details-body">
+          <p>
+            งานวิจัยในต่างประเทศสนับสนุนแนวคิดของการเรียนรู้แบบร่วมมือ โดยพบว่าการเปิดโอกาสให้ผู้เรียนได้แลกเปลี่ยนความคิดเห็นและทำงานร่วมกัน
+            จะช่วยพัฒนาทักษะการคิดวิเคราะห์และการแก้ปัญหา
+          </p>
+          <p>
+            Slavin (1995) รายงานว่า การเรียนรู้แบบร่วมมือช่วยยกระดับผลสัมฤทธิ์ทางการเรียน และส่งเสริมความสัมพันธ์ทางสังคมในชั้นเรียน
+          </p>
+          <p>
+            ในขณะที่งานวิจัยเกี่ยวกับ Game-Based Learning พบว่า ผู้เรียนที่เรียนผ่านกิจกรรมเกมมีแนวโน้มที่จะจดจำเนื้อหาได้ดีขึ้น
+            และสามารถนำความรู้ไปประยุกต์ใช้ได้อย่างเหมาะสม
+          </p>
+          <p>
+            จากการศึกษางานวิจัยที่เกี่ยวข้อง ผู้วิจัยพบว่า แนวทางการจัดการเรียนรู้ที่ส่งเสริมการมีส่วนร่วมของผู้เรียน และเปิดโอกาสให้ผู้เรียนได้คิด วิเคราะห์
+            และลงมือปฏิบัติ มีแนวโน้มที่จะช่วยพัฒนาผลสัมฤทธิ์ทางการเรียนและทักษะการคิดได้ดีกว่าวิธีการสอนแบบดั้งเดิม
+          </p>
+        </div>
+      </details>
+    </section>
+
+    <!-- 2.6 -->
+    <section class="section card" id="s26">
+      <div class="sec-head">
+        <div class="sec-num">2.6</div>
+        <div>
+          <h2>กรอบแนวคิดในการวิจัย</h2>
+          <div class="small"><span class="tag">Independent Variable</span><span class="tag">Dependent Variables</span></div>
+        </div>
+      </div>
+
+      <p>
+        จากการศึกษาแนวคิด ทฤษฎี และงานวิจัยที่เกี่ยวข้อง ผู้วิจัยได้กำหนดกรอบแนวคิดในการวิจัย โดยมุ่งศึกษาผลของการจัดการเรียนรู้แบบ
+        Think–Pair–Share ร่วมกับการใช้เกมเป็นฐาน ที่มีต่อผลสัมฤทธิ์ทางการเรียนและทักษะการคิดเชิงสร้างสรรค์ของนักเรียน
+      </p>
+
+      <details open>
+        <summary><span class="sum-left"><span class="plus">+</span>ตัวแปรในการวิจัย</span><span class="small">กดเพื่อเปิด/ปิด</span></summary>
+        <div class="details-body">
+          <p><b>ตัวแปรต้น (Independent Variable)</b><br/>การจัดการเรียนรู้แบบ Think–Pair–Share ร่วมกับการใช้เกมเป็นฐาน</p>
+          <p><b>ตัวแปรตาม (Dependent Variables)</b></p>
+          <ul>
+            <li>ผลสัมฤทธิ์ทางการเรียนวิชาเคมี เรื่อง ปริมาณสัมพันธ์</li>
+            <li>ทักษะการคิดเชิงสร้างสรรค์</li>
+          </ul>
+        </div>
+      </details>
+
+      <p>
+        ความสัมพันธ์ของตัวแปรดังกล่าวสามารถอธิบายได้ว่า เมื่อผู้เรียนได้รับการจัดการเรียนรู้ที่เน้นการมีส่วนร่วม การแลกเปลี่ยนความคิดเห็น
+        และการเรียนรู้ผ่านกิจกรรมเกม จะส่งผลให้ผู้เรียนมีความเข้าใจเนื้อหาดีขึ้น และสามารถพัฒนาทักษะการคิดได้อย่างมีประสิทธิภาพ
+      </p>
+
+      <div class="note">
+        <b>หมายเหตุ (เพื่อความครบถ้วน):</b> หากภายหลังคุณมี “ข้อความบทที่ 2 ฉบับเต็มจากเอกสาร Word/ไฟล์ต้นฉบับ”
+        ผมสามารถนำมาแทนที่/เติมส่วนที่ตกหล่นให้ตรงกับฉบับยื่นเล่มได้แบบ 1:1 โดยยังคงโครงสร้างกดเปิด–ปิดรายละเอียดไว้เช่นเดิม
+      </div>
+    </section>
+
+    <div class="hr"></div>
+    <footer>
+      <b>บทที่ 2 (ฉบับเพจออนไลน์)</b> • โทนสีฟ้าอ่อนสบายตา • รองรับมือถือ/คอมพิวเตอร์<br/>
+      <span class="small">ทิป: แตะหัวข้อที่มีเครื่องหมาย <b>+</b> เพื่อเปิด/ปิดรายละเอียด • <a href="#top" style="color:var(--accent); font-weight:800; text-decoration:none;">กลับขึ้นด้านบน</a></span>
+    </footer>
+  </div>
+</body>
+</html>
